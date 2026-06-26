@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jay Gande | Online Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --blue: #1a73e8;
+    --dark: #1a1a2e;
+    --darker: #0f0f1a;
+    --light: #f5f5f5;
+    --white: #ffffff;
+    --gray: #666;
+    --border: #e0e0e0;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Poppins', sans-serif; background: var(--white); color: #333; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+    background: var(--darker);
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0.9rem 3rem;
+  }
+  .nav-brand { color: var(--white); }
+  .nav-brand h3 { font-size: 1.1rem; font-weight: 700; }
+  .nav-brand p { font-size: 0.7rem; color: #aaa; font-weight: 300; }
+  .nav-links { display: flex; gap: 0; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: #ccc;
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.05em;
+    text-transform: uppercase; padding: 0.5rem 0.9rem;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--white); }
+  .nav-links li:last-child a {
+    background: var(--blue); color: var(--white);
+    border-radius: 2px; padding: 0.5rem 1rem;
+  }
+
+  /* ── HERO ── */
+  #home {
+    min-height: 100vh;
+    background: linear-gradient(rgba(15,15,26,0.82), rgba(15,15,26,0.75)),
+                url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1600&q=80') center/cover no-repeat;
+    display: flex; align-items: center;
+    padding: 7rem 3rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-content { max-width: 550px; color: var(--white); }
+  .hero-content h1 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 800; text-transform: uppercase;
+    letter-spacing: 0.04em; margin-bottom: 1rem;
+    line-height: 1.1;
+  }
+  .hero-content p { font-size: 0.95rem; color: #ccc; line-height: 1.7; margin-bottom: 2rem; max-width: 440px; }
+  .btn-hire {
+    display: inline-block; background: var(--blue); color: var(--white);
+    padding: 0.7rem 2rem; border-radius: 3px; font-size: 0.9rem;
+    font-weight: 600; text-decoration: none; transition: background 0.2s;
+  }
+  .btn-hire:hover { background: #1558b0; }
+  .hero-photo-wrap {
+    position: absolute; right: 5%; bottom: 0;
+    height: 90%; display: flex; align-items: flex-end;
+  }
+  .hero-photo-placeholder {
+    height: 88%;
+    width: 320px;
+    background: linear-gradient(180deg, transparent 0%, rgba(26,115,232,0.15) 100%);
+    border-radius: 8px 8px 0 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 8rem; color: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-bottom: none;
+  }
+
+  /* ── SECTIONS COMMON ── */
+  section { padding: 5rem 3rem; }
+  .section-title {
+    font-size: 1.6rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.05em; margin-bottom: 0.4rem;
+  }
+  .section-underline {
+    width: 50px; height: 3px; background: var(--blue); margin-bottom: 2.5rem;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--white); }
+  .about-grid { display: grid; grid-template-columns: 300px 1fr; gap: 4rem; align-items: center; }
+  .about-photo {
+    width: 100%; aspect-ratio: 3/4;
+    background: linear-gradient(135deg, #2a2a3e, #1a1a2e);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 5rem; color: rgba(255,255,255,0.15);
+    border: 1px solid var(--border);
+  }
+  .about-text h2 { font-size: 0.85rem; font-weight: 700; color: var(--blue); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.3rem; }
+  .about-text h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: 0.6rem; }
+  .about-line { width: 40px; height: 3px; background: var(--blue); margin-bottom: 1.2rem; }
+  .about-lead { font-size: 1rem; font-weight: 600; color: #333; margin-bottom: 0.8rem; }
+  .about-text p { font-size: 0.88rem; color: var(--gray); line-height: 1.8; margin-bottom: 0.7rem; }
+  .btn-resume {
+    display: inline-block; background: var(--blue); color: var(--white);
+    padding: 0.65rem 1.8rem; border-radius: 3px; font-size: 0.82rem;
+    font-weight: 600; text-decoration: none; text-transform: uppercase;
+    letter-spacing: 0.05em; margin-top: 0.8rem; transition: background 0.2s;
+  }
+  .btn-resume:hover { background: #1558b0; }
+
+  /* ── SERVICES ── */
+  #services { background: var(--light); }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.5rem; }
+  .service-card {
+    background: var(--white); border-radius: 4px; padding: 2rem 1.5rem;
+    border: 1px solid var(--border); text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .service-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+  .service-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .service-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .service-card p { font-size: 0.82rem; color: var(--gray); line-height: 1.7; }
+
+  /* ── SKILLS ── */
+  #skill { background: var(--white); }
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 4rem; }
+  .skill-item { margin-bottom: 1rem; }
+  .skill-item label { font-size: 0.85rem; font-weight: 600; display: flex; justify-content: space-between; margin-bottom: 0.4rem; }
+  .skill-bar { height: 7px; background: #e0e0e0; border-radius: 10px; overflow: hidden; }
+  .skill-fill { height: 100%; background: var(--blue); border-radius: 10px; }
+
+  /* ── TESTIMONIAL ── */
+  #testimonial { background: var(--darker); color: var(--white); }
+  #testimonial .section-title { color: var(--white); }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+  .testimonial-card {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 6px; padding: 2rem;
+  }
+  .testimonial-card p { font-size: 0.88rem; color: #ccc; line-height: 1.75; margin-bottom: 1.2rem; font-style: italic; }
+  .testimonial-author { font-size: 0.82rem; font-weight: 600; color: var(--blue); }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--light); }
+  .timeline { max-width: 700px; }
+  .timeline-item { display: flex; gap: 1.5rem; margin-bottom: 2rem; }
+  .timeline-dot { flex-shrink: 0; width: 14px; height: 14px; border-radius: 50%; background: var(--blue); margin-top: 5px; position: relative; }
+  .timeline-dot::after { content: ''; position: absolute; left: 6px; top: 14px; width: 2px; height: calc(100% + 30px); background: #ccc; }
+  .timeline-item:last-child .timeline-dot::after { display: none; }
+  .timeline-body h3 { font-size: 1rem; font-weight: 700; }
+  .timeline-body span { font-size: 0.78rem; color: var(--blue); font-weight: 600; }
+  .timeline-body p { font-size: 0.85rem; color: var(--gray); margin-top: 0.3rem; line-height: 1.7; }
+
+  /* ── WORKS ── */
+  #works { background: var(--white); }
+  .works-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; }
+  .work-card { border-radius: 6px; overflow: hidden; border: 1px solid var(--border); transition: transform 0.2s; }
+  .work-card:hover { transform: translateY(-4px); }
+  .work-thumb {
+    height: 160px; display: flex; align-items: center; justify-content: center;
+    font-size: 3rem;
+  }
+  .work-thumb.blue { background: linear-gradient(135deg, #1a73e8, #0d47a1); }
+  .work-thumb.dark { background: linear-gradient(135deg, #1a1a2e, #2a2a4e); }
+  .work-thumb.teal { background: linear-gradient(135deg, #00897b, #004d40); }
+  .work-body { padding: 1.2rem; }
+  .work-body h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.3rem; }
+  .work-body p { font-size: 0.8rem; color: var(--gray); }
+
+  /* ── BLOG ── */
+  #blog { background: var(--light); }
+  .blog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; }
+  .blog-card { background: var(--white); border-radius: 4px; overflow: hidden; border: 1px solid var(--border); }
+  .blog-top { height: 130px; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; }
+  .blog-top.b1 { background: #e3f2fd; }
+  .blog-top.b2 { background: #f3e5f5; }
+  .blog-top.b3 { background: #e8f5e9; }
+  .blog-body { padding: 1.2rem; }
+  .blog-date { font-size: 0.72rem; color: var(--blue); font-weight: 600; margin-bottom: 0.3rem; }
+  .blog-body h3 { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.4rem; }
+  .blog-body p { font-size: 0.8rem; color: var(--gray); line-height: 1.6; }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--darker); color: var(--white); }
+  #contact .section-title { color: var(--white); }
+  #contact .section-underline { background: var(--blue); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+  .contact-info p { color: #aaa; font-size: 0.9rem; margin-bottom: 2rem; }
+  .contact-item { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.2rem; }
+  .contact-icon { width: 42px; height: 42px; border-radius: 50%; background: var(--blue); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+  .contact-item h4 { font-size: 0.78rem; color: #aaa; font-weight: 400; }
+  .contact-item p { font-size: 0.88rem; color: var(--white); font-weight: 500; margin: 0; }
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-form input, .contact-form textarea {
+    padding: 0.85rem 1rem; border-radius: 3px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.07); color: var(--white);
+    font-family: 'Poppins', sans-serif; font-size: 0.88rem;
+  }
+  .contact-form input::placeholder, .contact-form textarea::placeholder { color: #888; }
+  .contact-form textarea { resize: vertical; min-height: 120px; }
+  .btn-send {
+    background: var(--blue); color: var(--white); border: none;
+    padding: 0.85rem; border-radius: 3px; font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem; font-weight: 600; cursor: pointer;
+    text-transform: uppercase; letter-spacing: 0.05em; transition: background 0.2s;
+  }
+  .btn-send:hover { background: #1558b0; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #080810; color: #666;
+    text-align: center; padding: 1.5rem;
+    font-size: 0.8rem;
+  }
+  footer span { color: var(--blue); }
+
+  @media (max-width: 768px) {
+    nav { padding: 0.8rem 1rem; }
+    .nav-links { display: none; }
+    #home { padding: 6rem 1.5rem 3rem; }
+    .hero-photo-wrap { display: none; }
+    section { padding: 3.5rem 1.5rem; }
+    .about-grid, .contact-grid, .skills-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <h3>Online Portfolio</h3>
+    <p>Just another My Blog site</p>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#home" class="active">HOME</a></li>
+    <li><a href="#about">ABOUT ME</a></li>
+    <li><a href="#services">SERVICES</a></li>
+    <li><a href="#skill">SKILL</a></li>
+    <li><a href="#testimonial">TESTIMONIAL</a></li>
+    <li><a href="#experience">EXPERIENCE</a></li>
+    <li><a href="#works">WORKS</a></li>
+    <li><a href="#blog">BLOG</a></li>
+    <li><a href="#contact">CONTACT US</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-content">
+    <h1>Jay Gande</h1>
+    <p>Hi, I am a B.Tech ECE Student and aspiring Web Developer. Currently completing my Web Development internship to build real-world skills. I'd like to create amazing web experiences...</p>
+    <a href="#contact" class="btn-hire">Hire Me</a>
+  </div>
+  <div class="hero-photo-wrap">
+    <div class="hero-photo-placeholder">👤</div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-photo">👤</div>
+    <div class="about-text">
+      <h2>About Me</h2>
+      <h3>Jay Gande</h3>
+      <div class="about-line"></div>
+      <p class="about-lead">B.Tech ECE Student blending engineering fundamentals with web development skills.</p>
+      <p>Electronics & Communication Engineering teaches you to think in systems — and I bring that same structured thinking to every web project I build. From clean HTML layouts to interactive JavaScript, I focus on code that works and looks great.</p>
+      <p>Web Developers use software development languages and tools to write, edit, maintain, and test computer software. They follow the software development lifecycle (SDLC) to plan, design, build, test, and deploy software applications, ranging from websites and mobile applications to web applications. In addition to creating new software, developers improve and maintain the working order of existing software.</p>
+      <a href="#" class="btn-resume">Download Resume</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-title">Services</div>
+  <div class="section-underline"></div>
+  <div class="services-grid">
+    <div class="service-card"><div class="service-icon">🌐</div><h3>Web Design</h3><p>Creating visually appealing and user-friendly website designs using HTML and CSS.</p></div>
+    <div class="service-card"><div class="service-icon">💻</div><h3>Web Development</h3><p>Building functional, responsive websites using HTML, CSS, and JavaScript.</p></div>
+    <div class="service-card"><div class="service-icon">📱</div><h3>Responsive Design</h3><p>Ensuring websites look and work perfectly on all devices and screen sizes.</p></div>
+    <div class="service-card"><div class="service-icon">⚙️</div><h3>UI/UX Design</h3><p>Designing intuitive interfaces focused on great user experience and usability.</p></div>
+  </div>
+</section>
+
+<!-- SKILL -->
+<section id="skill">
+  <div class="section-title">Skills</div>
+  <div class="section-underline"></div>
+  <div class="skills-grid">
+    <div>
+      <div class="skill-item"><label><span>HTML5</span><span>90%</span></label><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+      <div class="skill-item"><label><span>CSS3</span><span>85%</span></label><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+      <div class="skill-item"><label><span>JavaScript</span><span>75%</span></label><div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div></div>
+    </div>
+    <div>
+      <div class="skill-item"><label><span>React</span><span>65%</span></label><div class="skill-bar"><div class="skill-fill" style="width:65%"></div></div></div>
+      <div class="skill-item"><label><span>Python</span><span>70%</span></label><div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div></div>
+      <div class="skill-item"><label><span>Git & GitHub</span><span>80%</span></label><div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section id="testimonial">
+  <div class="section-title">Testimonial</div>
+  <div class="section-underline"></div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card"><p>"Jay is a dedicated and hardworking student. His attention to detail in web projects is impressive for someone at this stage of their career."</p><div class="testimonial-author">— Prof. R. Sharma, ECE Department</div></div>
+    <div class="testimonial-card"><p>"Working with Jay on our college website was a great experience. He delivered clean code and the design was exactly what we needed."</p><div class="testimonial-author">— College Project Team Lead</div></div>
+    <div class="testimonial-card"><p>"Jay picks up new technologies quickly and brings a problem-solving mindset from his engineering background to every development task."</p><div class="testimonial-author">— Internship Mentor</div></div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-title">Experience</div>
+  <div class="section-underline"></div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-body">
+        <h3>Web Development Intern</h3>
+        <span>2024 – Present</span>
+        <p>Completing Level 1, 2 & 3 tasks including Portfolio, Landing Page, Calculator, Job Board and more using HTML, CSS and JavaScript.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-body">
+        <h3>B.Tech — Electronics & Communication Engineering</h3>
+        <span>2022 – Present</span>
+        <p>Studying core ECE subjects alongside self-learning web development technologies to build a strong combined skill set.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-body">
+        <h3>College Web Project</h3>
+        <span>2023</span>
+        <p>Designed and developed the front-end of a college event website using HTML and CSS, handling layout, design, and responsiveness.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKS -->
+<section id="works">
+  <div class="section-title">Works</div>
+  <div class="section-underline"></div>
+  <div class="works-grid">
+    <div class="work-card"><div class="work-thumb blue">💼</div><div class="work-body"><h3>Personal Portfolio</h3><p>A complete personal portfolio website built with HTML & CSS.</p></div></div>
+    <div class="work-card"><div class="work-thumb dark">🚀</div><div class="work-body"><h3>Landing Page</h3><p>A modern SaaS landing page with sections, pricing, and CTA.</p></div></div>
+    <div class="work-card"><div class="work-thumb teal">🧮</div><div class="work-body"><h3>Calculator</h3><p>A fully functional calculator using HTML, CSS, and JavaScript.</p></div></div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog">
+  <div class="section-title">Blog</div>
+  <div class="section-underline"></div>
+  <div class="blog-grid">
+    <div class="blog-card"><div class="blog-top b1">📝</div><div class="blog-body"><div class="blog-date">June 2026</div><h3>Getting Started with HTML & CSS</h3><p>A beginner's guide to understanding the building blocks of every website on the internet.</p></div></div>
+    <div class="blog-card"><div class="blog-top b2">⚡</div><div class="blog-body"><div class="blog-date">May 2026</div><h3>JavaScript Basics for ECE Students</h3><p>How engineering students can leverage their logical thinking to learn JavaScript faster.</p></div></div>
+    <div class="blog-card"><div class="blog-top b3">🌐</div><div class="blog-body"><div class="blog-date">April 2026</div><h3>Why Responsive Design Matters</h3><p>Understanding why mobile-first design is essential in today's multi-device world.</p></div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-title">Contact Us</div>
+  <div class="section-underline"></div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <p>Feel free to reach out for internship opportunities, collaborations, or just to say hello!</p>
+      <div class="contact-item"><div class="contact-icon">✉</div><div><h4>Email</h4><p>jaygande474@gmail.com</p></div></div>
+      <div class="contact-item"><div class="contact-icon">📞</div><div><h4>Phone</h4><p>+91 77419 18367</p></div></div>
+      <div class="contact-item"><div class="contact-icon">🔗</div><div><h4>LinkedIn</h4><p>linkedin.com/in/jay-gande</p></div></div>
+    </div>
+    <div class="contact-form">
+      <input type="text" placeholder="Your Name">
+      <input type="email" placeholder="Your Email">
+      <input type="text" placeholder="Subject">
+      <textarea placeholder="Your Message"></textarea>
+      <button class="btn-send">Send Message</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 <span>Jay Gande</span> · B.Tech ECE · All Rights Reserved</p>
+</footer>
+
+</body>
+</html>
